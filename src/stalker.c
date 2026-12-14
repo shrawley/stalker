@@ -77,7 +77,7 @@ label_1:
     }
     delay(1000);
     printf("\r");
-    printf("     %s\n", getStrByID(3));
+    printf("     %s", getStrByID(3));
     for (VAR4 = 1; VAR4 <= 8; VAR4++) {  /* цикл по этажам {L10326}*/
         VAR20 = RANDOM(2, 7);  /*L10366*/
         while (VAR20 < 32) {  /*L10412*/
@@ -99,7 +99,7 @@ label_1:
     }
     delay(1000);
     printf("\r");
-    printf("     %s\n", getStrByID(4));
+    printf("     %s", getStrByID(4));
     for (VAR20 = 1; VAR20 <= DUNGEON; VAR20++) {  /*L11136*/
         for (VAR16 = 32; VAR16 <= 127; VAR16++) {  /*L11174*/
             VAR4 = RANDOM(0, 8);
@@ -108,7 +108,7 @@ label_1:
     }
     delay(1000);
     printf("\r");
-    printf(" %s\n", getStrByID(5));
+    printf(" %s", getStrByID(5));
     for (VAR4 = 0; VAR4 <= 8; VAR4++) {  /*L11350*/
         L05702('^');
         L05702('*');
@@ -1073,6 +1073,9 @@ label_1:
         for (VAR16 = 1; VAR16 <= 4; VAR16++) {  /*L36262*/
             if (V33122[VAR16] != ' ') {  /*L36322*/
                 if ((V33136[VAR16] != VAR12) || (V33146[VAR16] != VAR14)) {  /*L36344*/
+                    /* На одной строке/столбце с игроком зверь идёт прямо (проверено на эмуляторе) */
+                    VAR22 = V33136[VAR16];
+                    VAR24 = V33146[VAR16];
                     if (VAR12 > V33136[VAR16])  /*L36434*/
                         VAR22 = V33136[VAR16] + 1;  /*L36460*/
                     else if (VAR12 < V33136[VAR16])  /*L36506*/
